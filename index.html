@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Duy Pizza & Pasta</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+      body { background: linear-gradient(#ffebd6, white); color: #333; }
+      
+      /* HEADER & NAV */
+      header { background: #d32f2f; color: white; padding: 20px; text-align: center; }
+      nav { background: #333; position: sticky; top: 0; z-index: 100; }
+      .menu { display: flex; list-style: none; justify-content: center; flex-wrap: wrap; }
+      .menu li { padding: 15px 20px; }
+      .menu a { color: white; text-decoration: none; font-weight: bold; }
+      .menu a:hover { color: #ffeb3b; }
+      header nav a { color: #ffeb3b; margin: 0 10px; text-decoration: none; }
+      header nav a:hover { text-decoration: underline; }
+
+      /* BANNER */
+      .banner {
+        background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url("https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1000") no-repeat center center;
+        background-size: cover; height: 300px; display: flex; flex-direction: column;
+        justify-content: center; align-items: center; color: white; text-align: center;
+      }
+      .btn { display: inline-block; margin-top: 20px; padding: 10px 25px; background: #ff9800; color: white; text-decoration: none; border-radius: 100px; transition: 0.3s; font-size: 20px; font-weight: bold; }
+      .btn:hover { background: #e65100; transform: scale(1.1); }
+
+      /* SLIDESHOW */
+      .slideshow-container { overflow: hidden; width: 100%; background: #000; }
+      .slideshow { display: flex; width: 300%; animation: slide 12s infinite; }
+      .slideshow img { width: 100%; height: 400px; object-fit: cover; }
+      @keyframes slide { 0%, 25% { transform: translateX(0); } 33%, 58% { transform: translateX(-100%); } 66%, 91% { transform: translateX(-200%); } 100% { transform: translateX(0); } }
+
+      /* SECTIONS CHUNG */
+      section { padding: 50px 20px; max-width: 1100px; margin: auto; text-align: center; }
+      h2 { margin-bottom: 30px; color: #d32f2f; font-size: 28px; text-transform: uppercase; }
+
+      /* FEATURES */
+      .features { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
+      .box { background: #ff9800; color: white; font-weight: bold; padding: 30px; width: 200px; text-align: center; border-radius: 10px; transition: 0.3s; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+      .box:hover { transform: translateY(-10px); background: #d32f2f; }
+
+      /* TABLE / THỰC ĐƠN */
+      table { width: 100%; border-collapse: collapse; background: white; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+      th, td { border: 1px solid #ddd; padding: 15px; text-align: center; font-size: 16px; }
+      th { background: #d32f2f; color: white; }
+      tr:nth-child(even) { background-color: #f9f9f9; }
+
+      /* GALLERY (THÊM MỚI) */
+      .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; }
+      .gallery-grid img { width: 100%; height: 250px; object-fit: cover; border-radius: 10px; transition: 0.3s; }
+      .gallery-grid img:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+
+      /* REVIEWS (THÊM MỚI) */
+      .reviews { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+      .review-card { background: white; padding: 20px; border-radius: 10px; width: 300px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); font-style: italic; }
+      .review-card h4 { color: #d32f2f; margin-top: 10px; font-style: normal; }
+
+      /* CONTACT & MAP CẢI TIẾN */
+      .contact-wrapper { display: flex; gap: 30px; flex-wrap: wrap; text-align: left; }
+      .contact-form { flex: 1; min-width: 300px; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+      .contact-map { flex: 1; min-width: 300px; }
+      form input, form textarea { width: 100%; margin: 10px 0 20px 0; padding: 12px; border: 1px solid #ccc; border-radius: 5px; }
+      form label { font-weight: bold; color: #333; }
+      form button { width: 100%; padding: 15px; background: #d32f2f; color: white; border: none; font-size: 18px; font-weight: bold; border-radius: 5px; cursor: pointer; transition: 0.3s; }
+      form button:hover { background: #b71c1c; }
+      .map-container iframe { width: 100%; height: 300px; border-radius: 10px; border: none; }
+
+      /* FOOTER */
+      footer { background: #1b1b1b; color: white; text-align: center; padding: 20px; }
+
+      @media (max-width: 768px) { .contact-wrapper { flex-direction: column; } }
+    </style>
+  </head>
+  <body>
+
+    <nav>
+      <ul class="menu">
+        <li><a href="#home">Trang chủ</a></li>
+        <li><a href="#about">Giới thiệu</a></li>
+        <li><a href="#products">Thực đơn</a></li>
+        <li><a href="#gallery">Thư viện ảnh</a></li>
+        <li><a href="#contact">Liên hệ</a></li>
+      </ul>
+    </nav>
+
+    <header>
+      <h1>Duy Pizza & Pasta</h1>
+      <nav style="background: transparent; margin-top: 10px;">
+        <a href="#about">Về quán</a> | 
+        <a href="#products">Món ngon</a> | 
+        <a href="#contact">Đặt bàn</a>
+      </nav>
+    </header>
+    
+    <section class="banner" id="home">
+      <h2 style="color: white; margin-bottom: 0;">HƯƠNG VỊ Ý ĐÍCH THỰC</h2>
+      <p style="font-size: 20px; margin-top: 10px;">Đế mỏng giòn rụm - Phô mai béo ngậy</p>
+      <a href="#products" class="btn">Xem Thực Đơn</a>
+    </section>
+
+    <div class="slideshow-container">
+      <div class="slideshow">
+        <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=1000" alt="Pizza 1" />
+        <img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=1000" alt="Pizza 2" />
+        <img src="https://images.unsplash.com/photo-1579684947550-22e945225d9a?w=1000" alt="Pizza 3" />
+      </div>
+    </div>
+
+    <section>
+      <div class="features">
+        <div class="box">🍕 Nguyên liệu sạch</div>
+        <div class="box">🛵 Giao hàng 30p</div>
+        <div class="box">👨‍🍳 Đầu bếp 5 sao</div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>Đôi nét về nhà hàng</h2>
+      <p style="font-size: 18px; line-height: 1.6; margin-bottom: 20px;">
+        Duy Pizza tự hào mang đến trải nghiệm ẩm thực Châu Âu tuyệt vời nhất. Với công thức nhào bột thủ công nướng củi, từng chiếc bánh khi ra lò đều giữ trọn độ nóng hổi và vị ngon khó cưỡng.
+      </p>
+    </section>
+
+    <section id="products">
+      <h2>Thực Đơn Của Quán</h2>
+      <table>
+        <tr><th>Tên món</th><th>Thành phần</th><th>Giá</th></tr>
+        <tr><td>Pizza Margherita</td><td>Sốt cà chua, phô mai tươi, lá Basil</td><td>120.000đ</td></tr>
+        <tr><td>Pizza Hải Sản</td><td>Tôm, mực, dứa, phô mai nướng</td><td>199.000đ</td></tr>
+        <tr><td>Spaghetti Bò Băm</td><td>Mì Ý, sốt bò băm cà chua</td><td>85.000đ</td></tr>
+        <tr><td>Salad Cá Hồi</td><td>Rau mầm, cá hồi áp chảo, sốt mè rang</td><td>110.000đ</td></tr>
+      </table>
+    </section>
+
+    <section id="gallery">
+      <h2>Không Gian & Món Ăn</h2>
+      <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600" alt="Không gian 1">
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600" alt="Pizza">
+        <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=600" alt="Không gian 2">
+      </div>
+    </section>
+
+    <section id="reviews" style="background: #fff3e0; border-radius: 10px;">
+      <h2>Khách Hàng Nói Gì?</h2>
+      <div class="reviews">
+        <div class="review-card">
+          <p>"Pizza đế mỏng rất giòn, phô mai kéo sợi ngập tràn. Sẽ ủng hộ quán dài dài!"</p>
+          <h4>⭐ Anh Tuấn</h4>
+        </div>
+        <div class="review-card">
+          <p>"Mì Ý bò băm cực kì vừa miệng. Giao hàng nhanh, đồ ăn tới nơi vẫn còn nóng hổi."</p>
+          <h4>⭐ Chị Mai</h4>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Liên Hệ & Đặt Bàn</h2>
+      <div class="contact-wrapper">
+        <div class="contact-form">
+          <form>
+            <label>Tên của bạn</label>
+            <input type="text" placeholder="Nhập tên..." required />
+            <label>Số điện thoại</label>
+            <input type="tel" placeholder="Nhập SĐT..." required />
+            <label>Ghi chú đặt món</label>
+            <textarea placeholder="Ví dụ: 1 Pizza Hải Sản L..." rows="4" required></textarea>
+            <button type="submit">Gửi Đơn Đặt Bàn</button>
+          </form>
+        </div>
+        
+        <div class="contact-map">
+          <h3 style="margin-bottom: 15px; color: #d32f2f;">📍 Địa chỉ của chúng tôi</h3>
+          <p style="margin-bottom: 15px; font-weight: bold;">235 Đ. Quang Trung, P. Phú Sơn, Thanh Hóa</p>
+          <div class="map-container">
+            <iframe src="https://maps.google.com/maps?q=235%20Quang%20Trung,%20Phú%20Sơn,%20Thanh%20Hóa&t=&z=15&ie=UTF8&iwloc=&output=embed" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div style="margin-top: 20px;">
+            <a href="https://www.facebook.com/share/16z7ep43fd/?mibextid=wwXIfr" target="_blank" class="btn" style="width: 100%; text-align: center; background: #1877F2;">🌐 Theo dõi Facebook Duy</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 Duy Pizza - Tinh hoa ẩm thực Ý. All rights reserved.</p>
+    </footer>
+  </body>
+</html>
